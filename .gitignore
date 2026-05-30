@@ -1,0 +1,39 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Internal / studio-only — never deploy
+internal/
+
+# Claude project state (lives in ~/.claude/projects/, not in repo, but be safe)
+.claude/
+*.claude
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Logs / debug
+*.log
+npm-debug.log*
+
+# Build artifacts (placeholder — we have no build step yet)
+node_modules/
+dist/
+.next/
+.cache/
+
+# Sync / backup artifacts
+*.bak
+*.backup
+*.pre-*
+
+# Generation log artifacts (if any accumulate locally during dev)
+_logs/

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nextake — Where takes become films.</title>
+<meta name="description" content="Nextake is the production bible for AI-native filmmaking. One web page holding the script, cast, storyboard, prompts, animatic, score, and grading deck of one production. Built by Frame99.">
+
+<link rel="canonical" href="https://nextake.ai/">
+
+<meta property="og:title" content="Nextake — Where takes become films.">
+<meta property="og:description" content="The production bible for AI-native filmmaking. Built by Frame99.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nextake.ai/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nextake — Where takes become films.">
+<meta name="twitter:description" content="The production bible for AI-native filmmaking.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0c0c0a;
+  --bg2: #131311;
+  --bg3: #1a1a17;
+  --text: #f0ede6;
+  --muted: #73726c;
+  --gray: #888780;
+  --hint: #2a2a28;
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Syne', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* TOPBAR — restrained Frame99 attribution */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 20px 24px;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: auto;
+  transition: color 0.2s ease;
+}
+.topbar-link:hover { color: var(--text); }
+.topbar-link img { height: 18px; width: auto; display: block; opacity: 0.7; }
+.topbar-link:hover img { opacity: 1; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+.hero-wordmark {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(80px, 14vw, 200px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.hero-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(22px, 2.8vw, 32px);
+  color: var(--text);
+  margin-bottom: 60px;
+  max-width: 720px;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 36px;
+  border: 1px solid var(--text);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+.hero-cta:hover { background: var(--text); color: var(--bg); }
+.hero-cta .chev { font-size: 14px; transition: transform 0.25s ease; }
+.hero-cta:hover .chev { transform: translateX(4px); }
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* STORY — founder's letter excerpt */
+.story {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 140px 24px 120px;
+}
+.story-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 48px;
+}
+.story p {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+.story-pull {
+  font-style: italic;
+  font-size: clamp(24px, 2.6vw, 32px) !important;
+  border-left: 2px solid var(--text);
+  padding: 8px 0 8px 32px;
+  margin: 48px 0 !important;
+  color: var(--text);
+}
+
+/* VOCABULARY */
+.vocab {
+  background: var(--bg2);
+  padding: 140px 24px;
+}
+.vocab-inner { max-width: 1000px; margin: 0 auto; }
+.vocab-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.vocab-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(40px, 5.5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 72px;
+  max-width: 900px;
+}
+.vocab-grid { display: grid; gap: 0; }
+.vocab-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  padding: 36px 0;
+  border-top: 1px solid var(--hint);
+  align-items: start;
+}
+.vocab-row:last-child { border-bottom: 1px solid var(--hint); }
+.vocab-term {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.2;
+}
+.vocab-def {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.vocab-def small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .vocab-row { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* PROOF */
+.proof { padding: 140px 24px; }
+.proof-inner { max-width: 1200px; margin: 0 auto; }
+.proof-header { text-align: center; margin-bottom: 72px; }
+.proof-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.proof-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(40px, 5.5vw, 64px);
+  line-height: 1.1;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+@media (max-width: 900px) {
+  .proof-grid { grid-template-columns: 1fr; gap: 56px; }
+}
+.proof-tile { display: block; color: var(--text); transition: transform 0.3s ease; }
+.proof-poster {
+  aspect-ratio: 2 / 3;
+  background: var(--bg3);
+  margin-bottom: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.proof-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4));
+  pointer-events: none;
+}
+.proof-poster img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.proof-tile:hover .proof-poster img { transform: scale(1.04); }
+.proof-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.proof-film-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.proof-link .chev { transition: transform 0.25s ease; }
+.proof-tile:hover .proof-link .chev { transform: translateX(4px); }
+
+/* MANIFESTO */
+.manifesto {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 24px;
+  text-align: center;
+  background: var(--bg);
+  border-top: 1px solid var(--hint);
+}
+.manifesto-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 1200px;
+  margin-bottom: 56px;
+}
+.manifesto-attr {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.manifesto-attr a {
+  color: var(--text);
+  border-bottom: 1px solid var(--hint);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+.manifesto-attr a:hover { border-bottom-color: var(--text); }
+
+/* FOOTER — minimal, no Frame99 footer dependency */
+.footer {
+  padding: 60px 24px 40px;
+  border-top: 1px solid var(--hint);
+  background: var(--bg);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-left {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer-right {
+  display: flex;
+  gap: 28px;
+}
+.footer-right a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.footer-right a:hover { color: var(--text); }
+
+/* Subtle fade-in for sections on load */
+section { animation: fadeUp 0.8s ease-out backwards; }
+.hero { animation-delay: 0s; }
+.story { animation-delay: 0.1s; }
+.vocab { animation-delay: 0.2s; }
+.proof { animation-delay: 0.3s; }
+.manifesto { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR · restrained Frame99 attribution -->
+<header class="topbar">
+  <a href="https://frame99.world" class="topbar-link">
+    <img src="/assets/brand/f99-mark.svg" alt="Frame99">
+    <span>by Frame99</span>
+  </a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Frame99 · Nextake</div>
+  <h1 class="hero-wordmark">Nextake</h1>
+  <p class="hero-tagline">Where takes become films.</p>
+  <a href="https://frame99.world/films/the-visitor/" class="hero-cta">
+    See it in action <span class="chev">→</span>
+  </a>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STORY · founder's letter excerpt -->
+<section class="story">
+  <div class="story-eyebrow">From the founder</div>
+
+  <p>Most of the films I made to get here were scrapped. That is the part of the story I want to tell first.</p>
+
+  <p>When the race began to make the best AI film, I went the other way. I went down into the tools. The models, the platforms, the engines, the small ungenerous APIs. I wanted to know the grain of each one. Where it broke. What it refused. What it could do if you spoke to it correctly.</p>
+
+  <p>What I kept running into was not a model problem. It was a clutter problem. A script lived in one app. The storyboard lived in another. Shot prompts sat in a chat window that closed when the browser crashed. Image references piled up in a folder no one named properly. No one place held a production.</p>
+
+  <p class="story-pull">The films were the tuition. The tool was what I was actually building.</p>
+
+  <p>I gave the artifact a name. I call it a Take. Every iteration of a shot inside it is a take. To shoot the next one is to nextake. When a production locks, that is the Final Take.</p>
+
+  <p>This is how Nextake came to exist. It is the production bible for an AI-native film &mdash; script, cast, storyboard, shot prompts, image prompts, animatic, score, grading deck. One web page. One source of truth. It now generates prompts and images inline, so the page is not a record of the work &mdash; the page is where the work happens.</p>
+</section>
+
+<!-- VOCABULARY -->
+<section class="vocab">
+  <div class="vocab-inner">
+    <div class="vocab-eyebrow">Vocabulary</div>
+    <h2 class="vocab-title">A Take holds the production.<br>Every take is one attempt at a shot.</h2>
+
+    <div class="vocab-grid">
+      <div class="vocab-row">
+        <div class="vocab-term">a Take</div>
+        <div class="vocab-def">
+          A production bible &mdash; one film's complete document. Script, cast, storyboard, shot prompts, image prompts, animatic, score, grading deck. One web page, one source of truth.
+          <small>capital T</small>
+        </div>
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-term">a shot</div>
+        <div class="vocab-def">
+          One unit of the edit. A position in the storyboard. Same meaning as the word has carried on every film set for a hundred years.
+          <small>unit of the edit</small>
+        </div>
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-term">a take</div>
+        <div class="vocab-def">
+          One iteration of a given shot. Take 01, take 02, take 03 &mdash; successive attempts at the same setup, until one lands.
+          <small>lowercase t</small>
+        </div>
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-term">to nextake</div>
+        <div class="vocab-def">
+          To shoot the next take of a shot. The primary action of the tool, and the verb the brand is named after. Don't lock take one &mdash; keep rolling.
+          <small>verb</small>
+        </div>
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-term">the Final Take</div>
+        <div class="vocab-def">
+          The locked, approved version of a Take &mdash; the production bible signed off, ready to ship.
+          <small>locked state</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF · three productions -->
+<section class="proof">
+  <div class="proof-inner">
+    <div class="proof-header">
+      <div class="proof-eyebrow">Frame99 ships its films on it</div>
+      <h2 class="proof-title">Three productions, one tool.</h2>
+    </div>
+
+    <div class="proof-grid">
+      <a href="https://frame99.world/films/2028gic/2028gic_film.html" class="proof-tile">
+        <div class="proof-poster">
+          <img src="https://frame99.world/films/2028gic/cast/locked/cast_01_witness-flux-pro-01.jpg"
+               onerror="this.style.background='linear-gradient(135deg,#1a1a17,#2a2a28)';this.removeAttribute('src');this.alt='';"
+               alt="The 2028 Global Intelligence Crisis">
+        </div>
+        <div class="proof-meta">Essay film · 2026</div>
+        <h3 class="proof-film-title">The 2028 Global<br>Intelligence Crisis</h3>
+        <div class="proof-link">See the Take <span class="chev">→</span></div>
+      </a>
+
+      <a href="https://frame99.world/films/the-visitor/" class="proof-tile">
+        <div class="proof-poster">
+          <img src="https://frame99.world/films/the-visitor/frames/locked/tell-me.png"
+               onerror="this.style.background='linear-gradient(135deg,#1a1a17,#2a2a28)';this.removeAttribute('src');this.alt='';"
+               alt="The Visitor">
+        </div>
+        <div class="proof-meta">Short film · 2026</div>
+        <h3 class="proof-film-title">The Visitor</h3>
+        <div class="proof-link">See the Take <span class="chev">→</span></div>
+      </a>
+
+      <a href="https://frame99.world/films/the-bequest/" class="proof-tile">
+        <div class="proof-poster">
+          <img src="https://frame99.world/films/the-bequest/frames/locked/s01_start.png"
+               onerror="this.style.background='linear-gradient(135deg,#1a1a17,#2a2a28)';this.removeAttribute('src');this.alt='';"
+               alt="The Bequest">
+        </div>
+        <div class="proof-meta">Short film · 2026</div>
+        <h3 class="proof-film-title">The Bequest</h3>
+        <div class="proof-link">See the Take <span class="chev">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO closing -->
+<section class="manifesto">
+  <p class="manifesto-line"><em>Best take is the next take.</em></p>
+  <p class="manifesto-attr">Built by <a href="https://frame99.world">Frame99</a> &middot; <a href="mailto:studio@frame99.world">studio@frame99.world</a></p>
+</section>
+
+<!-- FOOTER · minimal, standalone -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">Nextake · 2026</div>
+    <div class="footer-right">
+      <a href="https://frame99.world">Frame99</a>
+      <a href="mailto:studio@frame99.world">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
